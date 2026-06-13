@@ -1,0 +1,41 @@
+{
+  "method": "Hsieh-2010 sequential refit (NLLS soft_l1 on \u03b3\u221e)",
+  "cosmosac_version": "COSMO3 (Hsieh 2010, 3-profile)",
+  "sigma_source": "PySCF BP86/def2-SVP + COSMO \u03b5=\u221e + Klamt cavity (vdw_scale=1.0)",
+  "final_params": {
+    "A_ES": 5798.854711511588,
+    "B_ES": 361145477.860793,
+    "c_OH_OH": 2449.8772343034298,
+    "c_OH_OT": 1834.93991226486,
+    "c_OT_OT": 1347.9013402439207
+  },
+  "hsieh_defaults": {
+    "A_ES": 6525.69,
+    "B_ES": 148590000.0,
+    "c_OH_OH": 4013.78,
+    "c_OH_OT": 3016.43,
+    "c_OT_OT": 932.31
+  },
+  "ratios_fit_over_default": {
+    "A_ES": 0.8886193968011947,
+    "B_ES": 2.4304830598343967,
+    "c_OH_OH": 0.61036659565383,
+    "c_OH_OT": 0.608315098399386,
+    "c_OT_OT": 1.4457651856613367
+  },
+  "training_data": {
+    "total_records": 24522,
+    "no_hb_records": 3261,
+    "hb_oh_records": 18118,
+    "hb_ot_records": 3143,
+    "split_seed": 42
+  },
+  "per_stage_RMSE": {
+    "stage1_no_hb_baseline": 0.327,
+    "stage1_no_hb_refit": 0.3063355032296801,
+    "stage2_hb_oh_baseline": 0.934,
+    "stage2_hb_oh_refit": 0.921869073163216,
+    "stage3_hb_ot_baseline": 0.706,
+    "stage3_hb_ot_refit": 0.6901624072902977
+  }
+}

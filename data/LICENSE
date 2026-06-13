@@ -1,0 +1,28 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Copyright (c) 2026 Tae Hyun Kim
+
+This data collection (the `data/` folder of this repository, the example
+σ-profiles in `examples/`, and the full 361,583-molecule σ-profile bundle
+archived on Zenodo at DOI 10.5281/zenodo.20672192) is licensed under the
+Creative Commons Attribution 4.0 International License.
+
+You are free to:
+  - Share, namely copy and redistribute the material in any medium or format.
+  - Adapt, namely remix, transform, and build upon the material for any
+    purpose, including commercially.
+
+The licensor cannot revoke these freedoms as long as you follow the license
+terms.
+
+Under the following terms:
+  - Attribution. You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+
+Suggested citation. When using this dataset, please cite both the paper and
+the Zenodo deposit listed in the top-level `README.md`.
+
+Full license text. https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary. https://creativecommons.org/licenses/by/4.0/

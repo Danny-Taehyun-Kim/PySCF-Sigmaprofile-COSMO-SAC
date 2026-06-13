@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.python-version
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Outputs / logs / temp
+*.log
+output/
+results/
+tmp/
+
+# Claude Code (just in case)
+.claude/
+CLAUDE.md
+
+# Large data files (duplicated on Zenodo: DOI 10.5281/zenodo.20672192)
+data/sigma_profile_index.csv
+data/sigma_profile_index.parquet
+
+# Sensitive
+*.key
+*.pem
+.env
+.envrc

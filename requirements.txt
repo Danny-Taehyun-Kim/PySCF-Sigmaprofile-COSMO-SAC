@@ -1,0 +1,19 @@
+# Core scientific stack
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+pyarrow>=12.0
+
+# JSON streaming (PubChemQC bulk parsing in src/generation/filter_to_jsonl.py)
+# yajl2_c backend recommended for speed: pip install 'ijson[yajl2_c]'
+ijson>=3.2
+
+# Chemistry
+rdkit>=2023.3
+pyscf>=2.11.0
+
+# COSMO-SAC engine (Bell et al. 2020)
+# cCOSMO — install from https://github.com/usnistgov/COSMOSAC
+
+# Plotting (figures)
+matplotlib>=3.7
