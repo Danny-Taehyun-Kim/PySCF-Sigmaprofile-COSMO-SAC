@@ -1,10 +1,12 @@
 # Repository Contents
 
-## src/generation/ — σ-profile generation pipeline (10 files)
+## src/generation/ — σ-profile generation pipeline (11 files)
 - `filter_to_jsonl.py` — PubChemQC subset filtering
 - `pubchemqc_to_cosmo_bp86.py` — PySCF BP86/def2-SVP COSMO driver
 - `process_chunk.py` — SLURM array chunk runner
 - `extract_all_sigmas.py` — .cosmo → .sigma converter (Hsieh averaging)
+- `smiles_to_sigma.py` — single-molecule SMILES → .cosmo → .sigma for compounds absent
+  from PubChemQC (RDKit ETKDG + MOPAC PM6 geometry, same COSMO settings as the database)
 - `fix_sigma_nan.py` — patch for occasional Hsieh-averaging NaNs
 - `build_master_index.py` — metadata index assembler
 - `update_master_index.py` — incremental index updates after chunk reruns

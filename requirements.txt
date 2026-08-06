@@ -1,3 +1,10 @@
+# ---------------------------------------------------------------------------
+# pip-installable dependencies
+#     pip install -r requirements.txt
+# Two components are NOT on PyPI and must be installed separately; see
+# "Non-pip dependencies" at the bottom of this file.
+# ---------------------------------------------------------------------------
+
 # Core scientific stack
 numpy>=1.24
 scipy>=1.10
@@ -12,8 +19,35 @@ ijson>=3.2
 rdkit>=2023.3
 pyscf>=2.11.0
 
-# COSMO-SAC engine (Bell et al. 2020)
-# cCOSMO — install from https://github.com/usnistgov/COSMOSAC
-
 # Plotting (figures)
 matplotlib>=3.7
+
+# ---------------------------------------------------------------------------
+# Non-pip dependencies
+# ---------------------------------------------------------------------------
+#
+# 1. COSMO-SAC engine of Bell et al. (2020) — REQUIRED for every .sigma extraction
+#    (src/generation/extract_all_sigmas.py, src/generation/smiles_to_sigma.py) and for
+#    every activity-coefficient calculation (src/refit/*, src/validation/*).
+#
+#      git clone --recursive https://github.com/usnistgov/COSMOSAC.git
+#      cd COSMOSAC && mkdir build && cd build
+#      cmake .. -DCOSMOSAC_PYBIND11=ON -DCMAKE_BUILD_TYPE=Release
+#      cmake --build . --target cCOSMO --config Release
+#
+#    Then make both parts reachable:
+#      export PYTHONPATH=/path/to/COSMOSAC/build:$PYTHONPATH        # cCOSMO module
+#      export COSMOSAC_PROFILES_DIR=/path/to/COSMOSAC/profiles      # to_sigma.py parser
+#
+#    The published database used commit 21dd92b of usnistgov/COSMOSAC with NO local
+#    modifications — the DMol3-format compatibility handling lives in this repository's
+#    writer (src/generation/pubchemqc_to_cosmo_bp86.py), not in the upstream parser.
+#
+# 2. MOPAC — REQUIRED only for src/generation/smiles_to_sigma.py --geom pm6 (the default),
+#    which reproduces the PM6 geometry level of the PubChemQC records for molecules that
+#    are not in PubChemQC.  Not needed to reproduce the published database.
+#
+#      conda install -c conda-forge mopac        # tested with mopac 23.2.5
+#
+#    Alternatives: run smiles_to_sigma.py with --geom uff (RDKit UFF only) or
+#    --geom none (raw ETKDG embedding); both deviate from the database geometry level.

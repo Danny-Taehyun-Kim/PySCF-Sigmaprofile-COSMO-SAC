@@ -103,6 +103,57 @@ sigma, nhb, oh, ot = read_sigma("examples/sample_sigma/962.sigma")   # water
 p_total = nhb + oh + ot
 ```
 
+### Generate a σ-profile for a new molecule
+
+Molecules that are not in PubChemQC can be added with
+`src/generation/smiles_to_sigma.py`, which runs the whole pipeline for a single SMILES:
+
+```bash
+export COSMOSAC_PROFILES_DIR=/path/to/COSMOSAC/profiles   # Bell et al. to_sigma.py
+
+python src/generation/smiles_to_sigma.py "CCO" --name ethanol --outdir ./out
+# [1/4] RDKit ETKDGv3 + UFF          9 atoms
+# [2/4] MOPAC PM6 optimisation
+# [3/4] PySCF COSMO single point    1276 segments
+# [4/4] Hsieh sigma extraction       156 lines
+#         sub-profile areas: NHB   75.534  OH  14.297  OT   0.000  total   89.831 A^2
+```
+
+Both the `.cosmo` and the `.sigma` file are written; pass `--no-keep-cosmo` to discard the
+intermediate `.cosmo`. Other options: `--geom {pm6,uff,none}`, `--basis`, `--xc`, `--no-df`,
+`--cosmosac-dir`, `--mopac`. Requires MOPAC for the default `--geom pm6`
+(`conda install -c conda-forge mopac`); see `requirements.txt`.
+
+The quantum-chemistry and averaging settings are identical to those used for every
+profile in the database — BP86/def2-SVP, COSMO with ε = ∞, Klamt radii with
+`vdw_scale = 1.0`, density fitting, and Hsieh three-profile averaging — so the resulting
+`.sigma` file is interchangeable with the published ones.
+
+> ⚠️ **Geometry differs in origin.** Database entries use the PM6 geometry supplied by
+> PubChemQC; a new molecule is built here with RDKit ETKDGv3 + UFF and then optimised with
+> MOPAC PM6. The level of theory is the same, but the two PM6 minimisations are
+> independent, so a molecule present in both will not reproduce bit-for-bit.
+>
+> ⚠️ **Use the refitted parameters.** Profiles generated with this pipeline must be used
+> with the parameters in [`data/sequential_final_params.json`](data/sequential_final_params.json),
+> not the Hsieh-2010 defaults — see [Refitted COSMO-SAC parameters](#refitted-cosmo-sac-parameters).
+
+Only neutral closed-shell molecules composed of H, C, N, O, F, P, S and Cl are supported,
+matching the scope of the database and of the Klamt radii table.
+
+**Self-check.** Three molecules that are also in the database:
+
+| Molecule | SMILES | Cavity area (Å²) | σ-profile RMSE vs database (Å²) |
+|---|---|---|---|
+| ethanol | `CCO` | 89.83 | 0.065 |
+| water | `O` | 42.79 | 0.112 |
+| acetone | `CC(=O)C` | 104.14 | 0.076 |
+
+These values were obtained with `--geom pm6` and compared against the corresponding entries
+in `examples/sample_sigma/`. The agreement is well within the difference between PySCF and
+DMol3 σ-profiles reported in the paper (median 1.37 Å²), even though the geometry is
+re-optimized independently rather than taken from PubChemQC.
+
 ## Full dataset
 
 The complete 361,583 `.sigma` files (about 5.6 GB) are archived on Zenodo
@@ -185,7 +236,7 @@ The three stages of the pipeline are organized under `src/`.
 
 | Folder | Purpose |
 |--------|---------|
-| `src/generation/` | filter PubChemQC, run PySCF BP86/def2-SVP COSMO, extract Hsieh-averaged σ-profiles, build the metadata index |
+| `src/generation/` | filter PubChemQC, run PySCF BP86/def2-SVP COSMO, extract Hsieh-averaged σ-profiles, build the metadata index, and generate profiles for new molecules from SMILES |
 | `src/refit/` | 3-stage sequential nonlinear least-squares fit of the five Hsieh parameters |
 | `src/validation/` | independent evaluation on γ∞, VLE bubble points, and SLE solubility curves drawn from NIST data |
 

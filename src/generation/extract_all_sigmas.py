@@ -11,8 +11,12 @@ import os, sys, time, argparse, traceback
 from multiprocessing import Pool
 import pandas as pd
 
-# Make Bell parser importable in the worker subprocess
-BELL_DIR = '/fs/ess/PAS3236/t3hot/external/COSMOSAC/profiles'
+# Make Bell parser importable in the worker subprocess.
+# Override with --cosmosac-dir or the COSMOSAC_PROFILES_DIR environment variable so the
+# script is usable outside the machine it was written on; the default is the path used
+# for the published production run.
+DEFAULT_BELL_DIR = '/fs/ess/PAS3236/t3hot/external/COSMOSAC/profiles'
+BELL_DIR = os.environ.get('COSMOSAC_PROFILES_DIR', DEFAULT_BELL_DIR)
 sys.path.insert(0, BELL_DIR)
 
 ROOT = '/fs/ess/PAS3236/t3hot/pubchemqc_cosmo'
@@ -59,15 +63,24 @@ def extract_one(cid):
 
 
 def main():
+    global BELL_DIR
     ap = argparse.ArgumentParser()
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--test', action='store_true')
     ap.add_argument('--cids', type=int, nargs='*')
     ap.add_argument('--limit', type=int, default=None, help='process only first N cids')
+    ap.add_argument('--cosmosac-dir', default=BELL_DIR,
+                    help='directory containing Bell et al. to_sigma.py '
+                         '(env COSMOSAC_PROFILES_DIR; default: %(default)s)')
     args = ap.parse_args()
+
+    BELL_DIR = args.cosmosac_dir
+    if BELL_DIR not in sys.path:
+        sys.path.insert(0, BELL_DIR)
 
     print(f"[start] {time.strftime('%Y-%m-%d %H:%M:%S')}", flush=True)
     print(f"  workers: {args.workers}", flush=True)
+    print(f"  cosmosac profiles dir: {BELL_DIR}", flush=True)
 
     # Build cid list
     if args.cids:
